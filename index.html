@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Joyería | Colección Exclusiva</title>
+    <style>
+        /* Importación de fuentes elegantes pero legibles */
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Lora:ital,wght@0,400;0,500;1,400&family=Lato:wght@300;400&display=swap');
+
+        /* --- VARIABLES DE COLOR (Paleta más cálida y humana) --- */
+        :root {
+            --fondo-crema: #Fdfbf7;
+            --dorado-calido: #c59b48;
+            --dorado-oscuro: #9e7a33;
+            --texto-principal: #2c2a28;
+            --texto-secundario: #5e5954;
+            --blanco-puro: #ffffff;
+            --gris-suave: #e8e5df;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--fondo-crema);
+            color: var(--texto-principal);
+        }
+
+        /* Tipografía para títulos */
+        h1, h2, h3, .logo {
+            font-family: 'Cinzel', serif;
+            font-weight: 400;
+        }
+
+        /* --- NAVEGACIÓN --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background: rgba(253, 251, 247, 0.95);
+            backdrop-filter: blur(5px);
+            border-bottom: 1px solid var(--gris-suave);
+            position: fixed;
+            width: 90%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            color: var(--texto-principal);
+            text-decoration: none;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 35px;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--texto-secundario);
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover { color: var(--dorado-calido); }
+
+        .cart-container {
+            position: relative;
+            cursor: pointer;
+            font-size: 22px;
+            color: var(--texto-principal);
+            transition: transform 0.2s ease;
+        }
+
+        .cart-container:hover { transform: scale(1.1); }
+
+        #cart-count {
+            position: absolute;
+            top: -5px;
+            right: -10px;
+            background: var(--dorado-calido);
+            color: var(--blanco-puro);
+            font-size: 10px;
+            font-family: 'Lato', sans-serif;
+            padding: 3px 6px;
+            border-radius: 50%;
+        }
+
+        /* --- SECCIÓN HERO --- */
+        .hero {
+            height: 100vh;
+            /* Imagen real y confiable de alta calidad */
+            background: linear-gradient(rgba(44, 42, 40, 0.4), rgba(44, 42, 40, 0.6)),
+                        url('joyeria.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: var(--blanco-puro);
+            text-align: center;
+            padding-top: 60px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            letter-spacing: 10px;
+            margin: 0 0 15px 0;
+        }
+
+        .hero p {
+            font-family: 'Lora', serif;
+            font-style: italic;
+            font-size: 1.3rem;
+            letter-spacing: 2px;
+            margin-bottom: 45px;
+            color: #f0f0f0;
+        }
+
+        .btn-principal {
+            padding: 16px 45px;
+            background: transparent;
+            color: var(--blanco-puro);
+            border: 1px solid var(--blanco-puro);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 12px;
+            transition: all 0.4s ease;
+        }
+
+        .btn-principal:hover {
+            background: var(--dorado-calido);
+            border-color: var(--dorado-calido);
+            transform: translateY(-2px);
+        }
+
+        /* --- CATÁLOGO --- */
+        .catalogo { padding: 100px 5%; background: var(--fondo-crema); }
+        .catalogo h2 { text-align: center; font-size: 2.5rem; letter-spacing: 3px; margin-bottom: 70px; color: var(--texto-principal); }
+
+        .grid-productos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 45px;
+        }
+
+        .card {
+            background: var(--blanco-puro);
+            border: 1px solid var(--gris-suave);
+            padding-bottom: 25px;
+            text-align: center;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.06);
+        }
+
+        .img-wrapper { height: 320px; overflow: hidden; background: var(--blanco-puro); margin-bottom: 20px; }
+        .card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s ease; }
+        .card:hover img { transform: scale(1.05); }
+
+        .card h3 { font-size: 14px; letter-spacing: 1px; margin: 0 15px 8px; color: var(--texto-principal); }
+        .precio { color: var(--dorado-calido); font-weight: 400; font-size: 1.1rem; margin-bottom: 20px; font-family: 'Cinzel', serif;}
+
+        .btn-comprar {
+            background: transparent;
+            color: var(--texto-principal);
+            border: 1px solid var(--texto-principal);
+            padding: 10px 30px;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .btn-comprar:hover {
+            background: var(--texto-principal);
+            color: var(--blanco-puro);
+        }
+
+        /* --- CARRITO LATERAL --- */
+        #carrito-sidebar {
+            position: fixed;
+            right: -450px;
+            top: 0;
+            width: 400px;
+            height: 100%;
+            background: var(--blanco-puro);
+            box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+            transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #carrito-sidebar.abierto { right: 0; }
+
+        .carrito-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px;
+            background: var(--texto-principal);
+            color: var(--blanco-puro);
+        }
+
+        .carrito-header h3 { margin: 0; font-size: 1.3rem; letter-spacing: 2px; }
+        .cerrar-carrito { background: none; border: none; color: var(--blanco-puro); font-size: 28px; cursor: pointer; transition: color 0.3s;}
+        .cerrar-carrito:hover { color: var(--dorado-calido); }
+
+        .carrito-items { flex-grow: 1; overflow-y: auto; padding: 20px 30px; }
+
+        .item-carrito {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--gris-suave);
+        }
+
+        .item-info h4 { margin: 0 0 5px 0; font-size: 13px; text-transform: uppercase; color: var(--texto-principal);}
+        .item-info p { margin: 0; color: var(--dorado-calido); font-family: 'Cinzel', serif; }
+
+        .btn-eliminar { background: none; border: none; color: #d9534f; font-size: 22px; cursor: pointer; transition: transform 0.2s;}
+        .btn-eliminar:hover { transform: scale(1.2); }
+
+        .carrito-footer { padding: 30px; background: var(--fondo-crema); border-top: 1px solid var(--gris-suave); }
+        .total-fila { display: flex; justify-content: space-between; font-size: 1.2rem; margin-bottom: 20px; font-family: 'Cinzel', serif; color: var(--texto-principal);}
+
+        .btn-pagar {
+            background: var(--dorado-calido);
+            color: var(--blanco-puro);
+            width: 100%;
+            padding: 16px;
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 12px;
+            transition: background 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .btn-pagar:hover { background: var(--dorado-oscuro); }
+
+        /* --- NOTIFICACIÓN (TOAST) PARA MEJOR UX --- */
+        #toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: var(--texto-principal);
+            color: #fff;
+            text-align: center;
+            border-radius: 4px;
+            padding: 16px;
+            position: fixed;
+            z-index: 3000;
+            left: 50%;
+            bottom: 30px;
+            transform: translateX(-50%);
+            font-size: 13px;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            opacity: 0;
+            transition: opacity 0.3s, bottom 0.3s;
+        }
+
+        #toast.mostrar {
+            visibility: visible;
+            opacity: 1;
+            bottom: 50px;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: var(--texto-principal);
+            color: #a09d9a;
+            padding: 80px 5% 40px;
+            text-align: center;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+            text-align: left;
+        }
+
+        .footer-col h4 { color: var(--blanco-puro); font-size: 1.1rem; margin-bottom: 20px; letter-spacing: 1px; }
+        .footer-col p { font-size: 0.9rem; line-height: 1.8; margin: 5px 0;}
+        .footer-bottom { border-top: 1px solid #3d3a36; padding-top: 30px; font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase; }
+
+        @media (max-width: 900px) {
+            .hero h1 { font-size: 2.5rem; letter-spacing: 5px;}
+            nav { width: 90%; padding: 15px 5%; }
+            nav ul { display: none; }
+            #carrito-sidebar { width: 100%; right: -100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navegación -->
+    <nav>
+        <a href="#inicio" class="logo">AURA</a>
+        <ul>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#catalogo">Nuestra Colección</a></li>
+        </ul>
+        <div class="cart-container" onclick="alternarCarrito()" title="Ver mi selección">
+            🛒 <span id="cart-count">0</span>
+        </div>
+    </nav>
+
+    <!-- Sección Principal -->
+    <header class="hero" id="inicio">
+        <h1>AURA MÉXICO</h1>
+        <p>Acompañando tus momentos inolvidables desde 1920</p>
+        <a href="#catalogo" class="btn-principal">Explorar Colección</a>
+    </header>
+
+    <!-- Catálogo de Productos -->
+    <main class="catalogo" id="catalogo">
+        <h2>Colección Íntima 2026</h2>
+        <div class="grid-productos" id="contenedor-productos">
+            <!-- Los productos se inyectarán aquí mediante JavaScript -->
+        </div>
+    </main>
+
+    <!-- Menú Lateral del Carrito -->
+    <div id="carrito-sidebar">
+        <div class="carrito-header">
+            <h3>Mi Selección</h3>
+            <button class="cerrar-carrito" onclick="alternarCarrito()">&times;</button>
+        </div>
+        <div class="carrito-items" id="contenido-carrito">
+            <!-- Los items del carrito aparecerán aquí -->
+        </div>
+        <div class="carrito-footer">
+            <div class="total-fila">
+                <span>Total Estimado</span>
+                <span>$<span id="precio-total">0.00</span> MXN</span>
+            </div>
+            <button class="btn-pagar" onclick="procesarPago()">Proceder con la Compra</button>
+        </div>
+    </div>
+
+    <!-- Toast Notification (Notificación emergente) -->
+    <div id="toast">¡Pieza añadida a tu selección! ✨</div>
+
+    <!-- Pie de página -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Estamos para escucharte</h4>
+                <p>Lunes a Viernes: 9:00 AM - 8:00 PM</p>
+                <p>Tel: +52 55 1234 5678</p>
+                <p>Email: hola@aurajoyeria.mx</p>
+            </div>
+            <div class="footer-col">
+                <h4>Visita nuestras Boutiques</h4>
+                <p>Avenida Presidente Masaryk, CDMX</p>
+                <p>Plaza Andares, Guadalajara</p>
+                <p>Punto Valle, Monterrey</p>
+            </div>
+            <div class="footer-col">
+                <h4>Tu Confianza</h4>
+                <p>Envíos Seguros y Devoluciones</p>
+                <p>Términos y Condiciones</p>
+                <p>Aviso de Privacidad</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 CASA AURA MÉXICO. HECHO CON PASIÓN.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Inventario de 24 productos con imágenes estables de alta calidad en Unsplash
+        const inventario = [
+            { id: 1, nombre: "Anillo Lágrima de Luna", precio: 45000, img: "luna.jpg" },
+            { id: 2, nombre: "Collar Solsticio", precio: 32000, img: "solsticio.jpg" },
+            { id: 3, nombre: "Reloj Cronos Élite", precio: 85000, img: "cronos.webp" },
+            { id: 4, nombre: "Pendientes Zafiro", precio: 28500, img: "safiro.webp" },
+            { id: 5, nombre: "Brazalete Vínculo", precio: 19000, img: "vinculo.webp" },
+            { id: 6, nombre: "Anillo Esmeralda", precio: 52000, img: "esmeralda.avif" },
+            { id: 7, nombre: "Gargantilla Diamantes", precio: 115000, img: "diamantes.jpg" },
+            { id: 8, nombre: "Reloj Automático", precio: 64000, img: "reloj.jpg" },
+            { id: 9, nombre: "Aros de Oro 18k", precio: 14500, img: "oro.jpg" },
+            { id: 10, nombre: "Alianza Compromiso", precio: 38000, img: "alianza.jpg" },
+            { id: 11, nombre: "Collar Amatista", precio: 22000, img: "amatista.webp" },
+            { id: 12, nombre: "Pulsera de Platino", precio: 27000, img: "platino.avif" },
+            { id: 13, nombre: "Reloj Deportivo Acero", precio: 41000, img: "deportivo.jpg" },
+            { id: 14, nombre: "Anillo Zafiro Azul", precio: 61000, img: "azul.webp" },
+            { id: 15, nombre: "Pendientes Gota Oro", precio: 33000, img: "gota.webp" },
+            { id: 16, nombre: "Pulsera de Perlas", precio: 15500, img: "perlas.jpg" },
+            { id: 17, nombre: "Gargantilla Rubí", precio: 78000, img: "ruby.avif" },
+            { id: 18, nombre: "Anillo Platino Puro", precio: 54000, img: "puro.webp" },
+            { id: 19, nombre: "Gemelos de Ónix", precio: 12000, img: "onix.jpg" },
+            { id: 20, nombre: "Broche Floral Diamantes", precio: 89000, img: "flora.jpg" },
+            { id: 21, nombre: "Reloj Clásico Cuero", precio: 31000, img: "cuero.jpg" },
+            { id: 22, nombre: "Collar Corazón", precio: 19500, img: "corazon.webp" },
+            { id: 23, nombre: "Anillo Oro Rosa", precio: 25000, img: "rosa.webp" },
+            { id: 24, nombre: "Aros Diamante Negro", precio: 42000, img: "negro.jpg" }
+        ];
+
+        let carritoCompras = [];
+        const contenedor = document.getElementById('contenedor-productos');
+
+        // Función para renderizar los productos en la pantalla principal
+        function cargarCatalogo() {
+            inventario.forEach(producto => {
+                const precioFormateado = producto.precio.toLocaleString('es-MX');
+                contenedor.innerHTML += `
+                    <article class="card">
+                        <div class="img-wrapper">
+                            <img src="${producto.img}" alt="Fotografía de ${producto.nombre}" loading="lazy">
+                        </div>
+                        <h3>${producto.nombre}</h3>
+                        <p class="precio">$${precioFormateado}</p>
+                        <button class="btn-comprar" onclick="agregarAlCarrito(${producto.id})">Añadir a mi selección</button>
+                    </article>
+                `;
+            });
+        }
+
+        // Función para agregar al carrito y mostrar notificación (Toast)
+        function agregarAlCarrito(id) {
+            const productoSeleccionado = inventario.find(p => p.id === id);
+            carritoCompras.push(productoSeleccionado);
+            actualizarInterfazCarrito();
+            mostrarToast();
+        }
+
+        // Mostrar un pequeño aviso amigable al usuario
+        function mostrarToast() {
+            const toast = document.getElementById("toast");
+            toast.className = "mostrar";
+            setTimeout(() => { toast.className = toast.className.replace("mostrar", ""); }, 3000);
+        }
+
+        // Actualiza los datos dentro del panel lateral del carrito
+        function actualizarInterfazCarrito() {
+            const lista = document.getElementById('contenido-carrito');
+            const mostrarTotal = document.getElementById('precio-total');
+            const contador = document.getElementById('cart-count');
+
+            lista.innerHTML = "";
+            let total = 0;
+
+            if (carritoCompras.length === 0) {
+                lista.innerHTML = "<p style='text-align:center; color:#888; margin-top:40px;'>Tu selección está vacía por ahora.</p>";
+            } else {
+                carritoCompras.forEach((item, indice) => {
+                    total += item.precio;
+                    const precioItem = item.precio.toLocaleString('es-MX');
+                    lista.innerHTML += `
+                        <div class="item-carrito">
+                            <div class="item-info">
+                                <h4>${item.nombre}</h4>
+                                <p>$${precioItem}</p>
+                            </div>
+                            <button class="btn-eliminar" onclick="quitarDelCarrito(${indice})" title="Quitar pieza">&times;</button>
+                        </div>
+                    `;
+                });
+            }
+
+            mostrarTotal.innerText = total.toLocaleString('es-MX');
+            contador.innerText = carritoCompras.length;
+        }
+
+        // Remover un ítem específico del carrito
+        function quitarDelCarrito(indice) {
+            carritoCompras.splice(indice, 1);
+            actualizarInterfazCarrito();
+        }
+
+        // Abrir o cerrar el panel lateral
+        function alternarCarrito() {
+            document.getElementById('carrito-sidebar').classList.toggle('abierto');
+        }
+
+        // Simular el proceso de pago
+        function procesarPago() {
+            if(carritoCompras.length === 0) {
+                alert("Primero selecciona alguna pieza que te enamore.");
+                return;
+            }
+            alert("Preparando tu experiencia de pago segura con Casa Aura. Gracias por permitirnos ser parte de tu historia.");
+            carritoCompras = [];
+            actualizarInterfazCarrito();
+            alternarCarrito();
+        }
+
+        // Inicializamos la tienda al cargar la página
+        cargarCatalogo();
+        actualizarInterfazCarrito(); // Para que muestre el texto de "vacío" al inicio
+    </script>
+</body>
+</html>
